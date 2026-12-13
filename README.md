@@ -12,6 +12,8 @@ The examples progress from a basic API request to a continuous chat loop, conver
 | `Context_Window.py` | Demonstrates how to preserve conversation history across API calls. |
 | `Chat_Bot.py` | Runs an interactive chatbot in the terminal. |
 | `token_Prac.py` | Reports input, output, and total token usage. |
+| `Context_window_memory.py` | Keeps the latest six conversation messages in the context sent to Ollama. |
+| `Context_window_management_original_chat_deletion_store.py` | Deletes older stored messages so only the latest six remain in memory. |
 
 ## Requirements
 
@@ -66,7 +68,19 @@ Start the interactive chatbot:
 python Chat_Bot.py
 ```
 
-Type `exit`, `close conversation`, or `end chat` in `Chat_Bot.py` to stop it.
+Explore a rolling six-message context without deleting stored history:
+
+```bash
+python Context_window_memory.py
+```
+
+Explore context management that deletes older messages from stored history:
+
+```bash
+python Context_window_management_original_chat_deletion_store.py
+```
+
+Type `exit`, `close conversation`, or `end chat` in the chatbot scripts to stop them.
 
 ## How It Works
 
@@ -92,3 +106,5 @@ The `assistant` role stores the model's previous replies. Reusing that history a
 - Ollama must remain running on port `11434`.
 - These scripts use `stream: false`, so they wait for the complete response before printing it.
 - Context is stored in memory only. It resets when the script ends.
+- `Context_window_memory.py` slices the stored history to the latest six messages for each request, but retains the full history in `store_message`.
+- `Context_window_management_original_chat_deletion_store.py` deletes older entries from `store_message` and keeps at most six messages.
