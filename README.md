@@ -14,6 +14,8 @@ The examples progress from a basic API request to a continuous chat loop, conver
 | `token_Prac.py` | Reports input, output, and total token usage. |
 | `Context_window_memory.py` | Keeps the latest six conversation messages in the context sent to Ollama. |
 | `Context_window_management_original_chat_deletion_store.py` | Deletes older stored messages so only the latest six remain in memory. |
+| `num_ctx.py` | Sets Ollama's context window to 4096 tokens and retains a rolling window of recent chat messages. |
+| `Summary_Memory.py` | Summarizes older conversation messages and uses that summary to maintain context. |
 
 ## Requirements
 
@@ -80,6 +82,18 @@ Explore context management that deletes older messages from stored history:
 python Context_window_management_original_chat_deletion_store.py
 ```
 
+Set an explicit model context size and keep a rolling history:
+
+```bash
+python num_ctx.py
+```
+
+Keep older conversation details through a periodically updated summary:
+
+```bash
+python Summary_Memory.py
+```
+
 Type `exit`, `close conversation`, or `end chat` in the chatbot scripts to stop them.
 
 ## How It Works
@@ -108,3 +122,5 @@ The `assistant` role stores the model's previous replies. Reusing that history a
 - Context is stored in memory only. It resets when the script ends.
 - `Context_window_memory.py` slices the stored history to the latest six messages for each request, but retains the full history in `store_message`.
 - `Context_window_management_original_chat_deletion_store.py` deletes older entries from `store_message` and keeps at most six messages.
+- `num_ctx.py` sets Ollama's `num_ctx` option to `4096` and removes older messages in pairs to bound the conversation history.
+- `Summary_Memory.py` periodically summarizes older messages, retains the latest exchange, and includes the summary in subsequent system prompts.
