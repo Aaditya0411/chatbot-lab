@@ -1,8 +1,12 @@
-# Ollama Qwen Chatbot Lab
+# Agentic AI
 
-A beginner-friendly collection of Python examples for building local AI chatbot experiments with [Ollama](https://ollama.com/) and the Qwen 2.5 language model.
+This repository contains two independent AI learning projects: Python chatbot
+examples using [Ollama](https://ollama.com/) and a JavaScript agent API using
+LangChain.
 
-The examples progress from a basic API request to a continuous chat loop, conversation context, and token usage reporting.
+## Ollama Qwen Chatbot Lab
+
+The Python examples progress from a basic API request to a continuous chat loop, conversation context, and token usage reporting.
 
 ## Examples
 
@@ -16,6 +20,7 @@ The examples progress from a basic API request to a continuous chat loop, conver
 | `Context_window_management_original_chat_deletion_store.py` | Deletes older stored messages so only the latest six remain in memory. |
 | `num_ctx.py` | Sets Ollama's context window to 4096 tokens and retains a rolling window of recent chat messages. |
 | `Summary_Memory.py` | Summarizes older conversation messages and uses that summary to maintain context. |
+| [`Langchain/`](Langchain/README.md) | Express API for a Gemini-powered LangChain agent with example tools. |
 
 ## Requirements
 
@@ -124,3 +129,8 @@ The `assistant` role stores the model's previous replies. Reusing that history a
 - `Context_window_management_original_chat_deletion_store.py` deletes older entries from `store_message` and keeps at most six messages.
 - `num_ctx.py` sets Ollama's `num_ctx` option to `4096` and removes older messages in pairs to bound the conversation history.
 - `Summary_Memory.py` periodically summarizes older messages, retains the latest exchange, and includes the summary in subsequent system prompts.
+
+## LangChain Agent
+
+See [`Langchain/README.md`](Langchain/README.md) for setup instructions,
+environment configuration, and API usage for the JavaScript agent project.
