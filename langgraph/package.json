@@ -1,0 +1,27 @@
+{
+  "name": "agentic-ai-langgraph",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express API for a Gemini agent built with LangGraph",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.6",
+    "@langchain/google": "^0.2.22",
+    "@langchain/langgraph": "^1.8.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "langchain": "^1.6.12",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

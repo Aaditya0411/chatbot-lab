@@ -21,6 +21,7 @@ The Python examples progress from a basic API request to a continuous chat loop,
 | `num_ctx.py` | Sets Ollama's context window to 4096 tokens and retains a rolling window of recent chat messages. |
 | `Summary_Memory.py` | Summarizes older conversation messages and uses that summary to maintain context. |
 | [`Langchain/`](Langchain/README.md) | Express API for a Gemini-powered LangChain agent with example tools. |
+| [`langgraph/`](langgraph/README.md) | Express API for a Gemini agent graph that routes requests through LangGraph tools. |
 
 ## Requirements
 
@@ -134,3 +135,8 @@ The `assistant` role stores the model's previous replies. Reusing that history a
 
 See [`Langchain/README.md`](Langchain/README.md) for setup instructions,
 environment configuration, and API usage for the JavaScript agent project.
+
+## LangGraph Agent
+
+See [`langgraph/README.md`](langgraph/README.md) for setup instructions,
+environment configuration, and API usage for the Gemini LangGraph tool agent.
